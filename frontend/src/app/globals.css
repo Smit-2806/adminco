@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1a365d;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1a365d;
+  --color-on-primary-container: #86a0cd;
+  --color-secondary: #7d5700;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ffc250;
+  --color-on-secondary-container: #725000;
+  --color-tertiary: #002625;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #003d3c;
+  --color-on-tertiary-container: #4cadab;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #f7fafc;
+  --color-on-background: #181c1e;
+  --color-surface: #f7fafc;
+  --color-on-surface: #181c1e;
+  --color-surface-variant: #e0e3e5;
+  --color-on-surface-variant: #43474e;
+  --color-outline: #74777f;
+  --color-outline-variant: #c4c6cf;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f4f6;
+  --color-surface-container: #ebeef0;
+  --color-surface-container-high: #e5e9eb;
+  --color-surface-container-highest: #e0e3e5;
+  --color-surface-dim: #d7dadc;
+  --color-surface-bright: #f7fafc;
+  --color-primary-fixed: #d6e3ff;
+  --color-primary-fixed-dim: #adc7f7;
+  --color-on-primary-fixed: #001b3c;
+  --color-on-primary-fixed-variant: #2d476f;
+  --color-secondary-fixed: #ffdeaa;
+  --color-secondary-fixed-dim: #f8bc4b;
+  --color-on-secondary-fixed: #271900;
+  --color-on-secondary-fixed-variant: #5f4100;
+  --color-tertiary-fixed: #94f2f0;
+  --color-tertiary-fixed-dim: #77d6d3;
+  --color-on-tertiary-fixed: #00201f;
+  --color-on-tertiary-fixed-variant: #00504e;
+
+  /* Font mappings linked from variables set in layout.tsx */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+
+  /* Custom components typography font-families */
+  --font-display-lg: var(--font-playfair), Georgia, serif;
+  --font-headline-lg: var(--font-playfair), Georgia, serif;
+  --font-headline-lg-mobile: var(--font-playfair), Georgia, serif;
+  --font-headline-md: var(--font-playfair), Georgia, serif;
+  --font-body-lg: var(--font-inter), system-ui, sans-serif;
+  --font-body-md: var(--font-inter), system-ui, sans-serif;
+  --font-body-sm: var(--font-inter), system-ui, sans-serif;
+  --font-label-md: var(--font-inter), system-ui, sans-serif;
+  --font-label-sm: var(--font-inter), system-ui, sans-serif;
+
+
+  /* Custom Animations */
+  --animate-slide-in: slide-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.2s ease-out forwards;
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Scrollbar Hiding */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================
+   Role-Based Distinct Dynamic Color Themes
+   - Student: Fresh Emerald & Vibrant Cyan
+   - Alumni: Dignified Royal Indigo & Warm Amber Gold
+   - Admin: Sleek Authoritative Crimson Ruby & Cyber Slate
+   ============================================================ */
+:root,
+[data-role="student"],
+.theme-student {
+  --color-primary: #0d9488;
+  --color-primary-container: #115e59;
+  --color-on-primary-container: #99f6e4;
+  --color-secondary: #0284c7;
+  --color-secondary-container: #e0f2fe;
+  --color-on-secondary-container: #0369a1;
+  --color-tertiary: #059669;
+  --role-gradient-from: #0d9488;
+  --role-gradient-to: #0284c7;
+  --role-glow-color: rgba(13, 148, 136, 0.2);
+}
+
+[data-role="alumni"],
+.theme-alumni {
+  --color-primary: #2563eb;
+  --color-primary-container: #1e3a8a;
+  --color-on-primary-container: #bfdbfe;
+  --color-secondary: #d97706;
+  --color-secondary-container: #fef3c7;
+  --color-on-secondary-container: #78350f;
+  --color-tertiary: #7c3aed;
+  --role-gradient-from: #1e40af;
+  --role-gradient-to: #d97706;
+  --role-glow-color: rgba(217, 119, 6, 0.22);
+}
+
+[data-role="admin"],
+.theme-admin {
+  --color-primary: #0f172a;
+  --color-primary-container: #1e293b;
+  --color-on-primary-container: #e2e8f0;
+  --color-secondary: #1e3a8a;
+  --color-secondary-container: #e0e7ff;
+  --color-on-secondary-container: #0f172a;
+  --color-tertiary: #334155;
+  --role-gradient-from: #0f172a;
+  --role-gradient-to: #1e3a8a;
+  --role-glow-color: rgba(15, 23, 42, 0.18);
+}
+
